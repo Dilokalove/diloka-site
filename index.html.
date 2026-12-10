@@ -1,0 +1,180 @@
+<!DOCTYPE html>  <html lang="ru">  
+<head>  
+<meta charset="UTF-8">  
+<meta name="viewport" content="width=device-width, initial-scale=1.0">  
+<title>Diloka WhatsApp</title>  
+<style>  
+*{box-sizing:border-box}  
+body{  
+ margin:0;padding:20px;  
+ background:#10131b;color:white;  
+ font-family:Arial,sans-serif;  
+}  
+header{text-align:center;padding:20px}  
+header h1{color:#54d99b;font-size:30px}  
+header p{color:#aaa}  
+.card{  
+ background:#1c2230;padding:18px;  
+ border-radius:16px;margin-bottom:16px;  
+}  
+label{display:block;margin:14px 0 8px}  
+input,select,textarea{  
+ width:100%;padding:14px;border-radius:10px;  
+ border:1px solid #41495a;background:#101722;  
+ color:white;font-size:16px;  
+}  
+textarea{min-height:120px;resize:vertical}  
+button{  
+ width:100%;padding:15px;border:0;  
+ border-radius:11px;font-size:16px;  
+ font-weight:bold;margin-top:12px;  
+ background:#27b879;color:white;  
+}  
+.secondary{background:#354154}  
+small{color:#aaa}  
+</style>  
+</head>  
+<body>  <header>  
+<h1>💚 Diloka</h1>  
+<p>WhatsApp Sender</p>  
+<small>Помощник для общения с клиентами</small>  
+</header>  <div class="card">  
+<h3>📱 Данные клиента</h3>  
+<label>Номер телефона</label>  
+<input id="phone" type="tel"  
+placeholder="+7 777 000 00 00">  <label>Категория сообщения</label>
+<select id="category" onchange="loadTexts()">
+
+<option value="invite">Приглашение</option>  
+<option value="reminder">Напоминание</option>  
+<option value="promo">Акции и скидки</option>  
+<option value="service">Информация об услугах</option>  
+<option value="thanks">Благодарность</option>  
+<option value="repeat">Повторная запись</option>  
+<option value="custom">Свой текст</option>  
+</select>  <label>Выбери вариант текста</label>
+<select id="variant" onchange="showText()"></select>
+
+<label>Текст сообщения</label>
+
+<textarea id="message"  
+placeholder="Здесь появится сообщение..."></textarea>  <button onclick="sendWhatsApp()">  
+💬 Открыть WhatsApp  
+</button>  <button class="secondary" onclick="copyText()">  
+📋 Скопировать текст  
+</button>  
+</div>  <div class="card">  
+<h3>✨ Свой шаблон</h3>  
+<input id="templateName" placeholder="Название шаблона">  
+<textarea id="templateText"  
+placeholder="Напиши свой текст"></textarea>  
+<button onclick="saveTemplate()">Сохранить шаблон</button>  
+</div>  <script>  
+const texts={  
+invite:[  
+"Здравствуйте! Приглашаем вас посетить нашу студию. Будем рады видеть вас! 🌸",  
+"Добрый день! Хотим рассказать вам о наших услугах. Будем рады ответить на ваши вопросы ❤️",  
+"Здравствуйте! Для вас есть возможность записаться на удобное время. Будем рады вас видеть!",  
+"Добрый день! Будем рады видеть вас среди наших клиентов!",  
+"Здравствуйте! Хотите узнать подробнее о наших процедурах? Напишите нам!"  
+],  
+reminder:[  
+"Здравствуйте! Напоминаем о вашей записи. Будем ждать вас! ❤️",  
+"Добрый день! Хотим напомнить вам о предстоящем визите.",  
+"Здравствуйте! Подскажите, пожалуйста, ваша запись остаётся в силе?",  
+"Добрый день! Напоминаем о вашем запланированном посещении 🌸",  
+"Здравствуйте! Будем рады видеть вас в назначенное время!"  
+],  
+promo:[  
+"Здравствуйте! У нас появились новые специальные предложения! ✨",  
+"Добрый день! Приглашаем ознакомиться с нашими актуальными акциями.",  
+"Для наших клиентов подготовили приятные предложения! ❤️",  
+"Здравствуйте! Хотите узнать о действующих скидках? Напишите нам!",  
+"У нас новости и интересные предложения для клиентов! 🌸"  
+],  
+service:[  
+"Здравствуйте! Будем рады рассказать вам подробнее о наших процедурах.",  
+"Добрый день! Если вас интересует услуга, мы с удовольствием проконсультируем вас.",  
+"Здравствуйте! Напишите, какая процедура вас интересует, и мы расскажем подробнее.",  
+"У нас есть несколько вариантов процедур. Поможем выбрать подходящий!",  
+"Здравствуйте! Готовы ответить на ваши вопросы об услугах."  
+],  
+thanks:[  
+"Спасибо за посещение! Будем рады видеть вас снова ❤️",  
+"Благодарим вас за доверие и выбор нашей студии!",  
+"Спасибо, что выбрали нас! Хорошего вам дня 🌸",  
+"Надеемся, вам всё понравилось! До новых встреч!",  
+"Благодарим за обратную связь!"  
+],  
+repeat:[  
+"Здравствуйте! Будем рады снова видеть вас у нас!",  
+"Добрый день! Хотите подобрать время для следующего посещения?",  
+"Приглашаем вас записаться на повторную процедуру ❤️",  
+"Будем рады помочь вам выбрать удобную дату!",  
+"Здравствуйте! Если захотите повторить процедуру, будем ждать вас!"  
+],  
+custom:[]  
+};  
+  
+function loadTexts(){  
+ const cat=document.getElementById("category").value;  
+ const variant=document.getElementById("variant");  
+ variant.innerHTML="";  
+ let arr=texts[cat]||[];  
+ if(cat==="custom"){  
+  const saved=JSON.parse(localStorage.getItem("dilokaTemplates")||"[]");  
+  arr=saved.map(x=>x.text);  
+ }  
+ arr.forEach((t,i)=>{  
+  const option=document.createElement("option");  
+  option.value=i;  
+  option.textContent="Вариант "+(i+1);  
+  variant.appendChild(option);  
+ });  
+ showText();  
+}  
+  
+function showText(){  
+ const cat=document.getElementById("category").value;  
+ const i=Number(document.getElementById("variant").value);  
+ let arr=texts[cat]||[];  
+ if(cat==="custom"){  
+  arr=JSON.parse(localStorage.getItem("dilokaTemplates")||"[]").map(x=>x.text);  
+ }  
+ document.getElementById("message").value=arr[i]||"";  
+}  
+  
+function saveTemplate(){  
+ const name=document.getElementById("templateName").value.trim();  
+ const text=document.getElementById("templateText").value.trim();  
+ if(!name||!text){alert("Заполни название и текст!");return;}  
+ const saved=JSON.parse(localStorage.getItem("dilokaTemplates")||"[]");  
+ saved.push({name,text});  
+ localStorage.setItem("dilokaTemplates",JSON.stringify(saved));  
+ alert("Шаблон сохранён! ❤️");  
+ document.getElementById("templateName").value="";  
+ document.getElementById("templateText").value="";  
+}  
+  
+function sendWhatsApp(){  
+ const phone=document.getElementById("phone").value.replace(/\D/g,"");  
+ const msg=document.getElementById("message").value.trim();  
+ if(phone.length<10||phone.length>15){  
+  alert("Проверь номер телефона с кодом страны.");  
+  return;  
+ }  
+ if(!msg){alert("Выбери или напиши сообщение!");return;}  
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");  
+}  
+  
+function copyText(){  
+ const msg=document.getElementById("message").value;  
+ if(!msg){alert("Нет текста для копирования");return;}  
+ navigator.clipboard.writeText(msg)  
+ .then(()=>alert("Текст скопирован!"))  
+ .catch(()=>alert("Не удалось скопировать текст."));  
+}  
+  
+loadTexts();  
+</script>  </body>  
+</html>
