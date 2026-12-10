@@ -1,189 +1,565 @@
+<!DOCTYPE
 <!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f8dfe8">
-<title>Quintessence — WhatsApp Sender</title>
+
+<title>Quintessence — WhatsApp</title>
+
 <style>
-:root{--pink:#d985a5;--pink-dark:#b95f83;--pink-light:#fff1f5;--ink:#563d49;--muted:#967d88;--line:#f0d5df;--white:#fffafd}
-*{box-sizing:border-box}
-body{margin:0;background:linear-gradient(145deg,#fff8fa,#f8e5ec 55%,#fceff3);color:var(--ink);font-family:Arial,sans-serif;min-height:100vh;padding:22px 14px 40px}
-main{max-width:760px;margin:0 auto}
-header{text-align:center;padding:16px 10px 22px}
-.brand{font-family:Georgia,serif;font-size:clamp(34px,8vw,48px);letter-spacing:2px;color:var(--pink-dark);margin:0}
-.subtitle{margin:8px 0 0;color:var(--muted);font-size:14px;letter-spacing:.5px}
-.panel{background:rgba(255,250,252,.94);border:1px solid var(--line);border-radius:22px;padding:20px;margin:0 0 16px;box-shadow:0 9px 28px rgba(160,92,119,.09)}
-h2{font-size:18px;margin:0 0 16px;color:var(--pink-dark)}
-label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px;color:#785767}
-input,select,textarea{width:100%;border:1px solid #e8c7d3;border-radius:12px;padding:13px 14px;background:#fff;color:var(--ink);font:15px Arial,sans-serif;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #f9e2eb}
-textarea{min-height:270px;resize:vertical;line-height:1.55;white-space:pre-wrap}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-button{border:0;border-radius:13px;padding:14px 12px;font-weight:700;font-size:14px;cursor:pointer}
-.primary{background:var(--pink);color:white}
-.secondary{background:#f8e2eb;color:var(--pink-dark);border:1px solid #efcad8}
-button:active{transform:scale(.99)}
-.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:10px 2px 0}
-.hidden{display:none!important}
-.footer{text-align:center;color:#a98d99;font-size:12px;padding:6px}
-#status{font-size:13px;color:#a34e72;min-height:18px;margin-top:8px}
-@media(max-width:520px){body{padding:12px 10px 28px}.panel{padding:16px;border-radius:18px}.grid,.actions{grid-template-columns:1fr}.brand{font-size:36px}}
+:root {
+  --pink: #d985a5;
+  --dark-pink: #b95f83;
+  --light: #fff8fb;
+  --text: #684b59;
+  --border: #ead2dc;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 12px 40px;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background:
+    linear-gradient(145deg, #fff8fb, #f8dfe8);
+}
+
+.container {
+  max-width: 720px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.logo {
+  font-family: Georgia, serif;
+  font-size: 34px;
+  color: var(--dark-pink);
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  margin-top: 9px;
+  color: #a47a8c;
+  font-size: 14px;
+}
+
+.panel {
+  background: rgba(255,255,255,.9);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: 23px;
+  box-shadow: 0 8px 28px rgba(185,95,131,.09);
+  margin-bottom: 18px;
+}
+
+h2 {
+  color: var(--dark-pink);
+  font-size: 21px;
+  margin: 0 0 23px;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin: 19px 0 9px;
+  font-size: 15px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: white;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 3px rgba(217,133,165,.13);
+}
+
+textarea {
+  min-height: 220px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 15px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:active {
+  transform: scale(.98);
+}
+
+.primary {
+  background: var(--pink);
+  color: white;
+}
+
+.primary:hover {
+  background: var(--dark-pink);
+}
+
+.secondary {
+  background: #f9e8ef;
+  color: var(--dark-pink);
+}
+
+.danger {
+  background: #fff0f1;
+  color: #c65b70;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.buttons button {
+  width: 100%;
+}
+
+.full {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.whatsapp {
+  background: #25d366;
+  color: white;
+  width: 100%;
+  margin-top: 18px;
+  font-size: 17px;
+  padding: 18px;
+}
+
+.whatsapp:hover {
+  background: #1eae55;
+}
+
+.status {
+  text-align: center;
+  margin-top: 15px;
+  color: var(--dark-pink);
+  font-size: 14px;
+  min-height: 20px;
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+.saved-item {
+  background: #fff7fa;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.saved-item button {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.small {
+  font-size: 12px;
+  color: #a98a98;
+  text-align: center;
+  margin-top: 20px;
+}
+
+@media(max-width:480px) {
+  body {
+    padding: 10px 9px 30px;
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .logo {
+    font-size: 29px;
+  }
+
+  .buttons {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
 </head>
+
 <body>
-<main>
+
+<div class="container">
+
 <header>
-  <h1 class="brand">Quintessence</h1>
-  <p class="subtitle">Помощник администратора · WhatsApp Sender</p>
+  <div class="logo">Quintessence</div>
+  <div class="subtitle">Ваш помощник для общения с клиентами ♡</div>
 </header>
 
 <section class="panel">
+
 <h2>Клиент и сообщение</h2>
-<div class="grid">
-  <div><label for="phone">Номер WhatsApp</label><input id="phone" type="tel" inputmode="tel" placeholder="+7 777 123 45 67"></div>
-  <div><label for="client">Имя клиента (необязательно)</label><input id="client" placeholder="Имя клиента"></div>
-</div>
-<div class="grid">
-  <div><label for="category">Категория сообщения</label>
-    <select id="category">
-      <option value="kzbooking">Жазылу</option>
-      <option value="booking">Запись</option>
-      <option value="invite">Приглашение</option>
-      <option value="reminder">Напоминание</option>
-      <option value="info">Информация об услугах</option>
-      <option value="custom">Свой текст</option>
-    </select>
-  </div>
-  <div id="timeWrap"><label for="time">Время</label><select id="time"></select></div>
-</div>
-<div class="grid" id="dateWrap">
-  <div><label for="date">Дата процедуры</label><input id="date" type="text" placeholder="Например: 15 декабря"></div>
-  <div id="serviceWrap"><label for="procedure">Процедура</label><input id="procedure" placeholder="Название процедуры"></div>
-</div>
-<div id="inviteWrap" class="hidden">
-  <label for="inviteVariant">Вариант приглашения</label>
-  <select id="inviteVariant">
-    <option value="0">Вариант 1 · Клиника</option>
-    <option value="1">Вариант 2 · Косметология</option>
-    <option value="2">Вариант 3 · Приедете в город</option>
-    <option value="3">Вариант 4 · Қазақша</option>
-    <option value="4">Вариант 5 · Семейге келсеңіз</option>
-  </select>
-</div>
-<div id="reminderWrap" class="hidden">
-  <label for="reminderType">Тип напоминания</label>
-  <select id="reminderType">
-    <option value="tomorrowKz">Напоминание о завтрашней записи · Қазақша</option>
-    <option value="tomorrowRu">Напоминание о завтрашней записи · Русский</option>
-    <option value="hourKz">За час до визита · Қазақша</option>
-    <option value="hourRu">За час до визита · Русский</option>
-  </select>
-</div>
-<div id="infoWrap" class="hidden">
-  <div class="grid">
-    <div><label for="service">Услуга</label>
-      <select id="service">
-        <option value="tricho">Трихология</option>
-        <option value="lifting">Подтяжка лица и подбородка</option>
-        <option value="hydrogen">Водородная ингаляция</option>
-        <option value="mens">Капельница «Мужское здоровье»</option>
-        <option value="detox">Капельница DETOX ULTRA</option>
-        <option value="beauty">Капельница Beauty Immune Pro</option>
-        <option value="weight">Капельница Weight Control</option>
-        <option value="kegel">Трон Кегеля</option>
-        <option value="brt">БРТ</option>
-        <option value="photo">Фотохромотерапия</option>
-      </select>
-    </div>
-    <div><label for="language">Язык</label>
-      <select id="language"><option value="ru">Русский</option><option value="kz">Қазақша</option></select>
-    </div>
-  </div>
-</div>
-<div id="customWrap" class="hidden">
-  <label for="customTitle">Название своего шаблона</label><input id="customTitle" placeholder="Например: Ответ клиенту">
-</div>
+
+<label for="phone">Номер WhatsApp</label>
+<input id="phone" type="tel" placeholder="+7 777 123 45 67">
+
+<label for="client">Имя клиента (необязательно)</label>
+<input id="client" type="text" placeholder="Имя клиента">
+
+<label for="category">Категория сообщения</label>
+<select id="category">
+  <option value="booking">Запись</option>
+  <option value="confirm">Подтверждение записи</option>
+  <option value="reminder">Напоминание</option>
+  <option value="reschedule">Перенос записи</option>
+  <option value="cancel">Отмена записи</option>
+  <option value="thanks">Благодарность</option>
+  <option value="aftercare">Рекомендации после процедуры</option>
+  <option value="custom">Свой текст</option>
+</select>
+
+<label for="time">Время</label>
+<select id="time">
+  <option value="">Выберите время</option>
+  <option>09:30</option>
+  <option>10:00</option>
+  <option>10:30</option>
+  <option>11:00</option>
+  <option>11:30</option>
+  <option>12:00</option>
+  <option>12:30</option>
+  <option>13:00</option>
+  <option>13:30</option>
+  <option>14:00</option>
+  <option>14:30</option>
+  <option>15:00</option>
+  <option>15:30</option>
+  <option>16:00</option>
+  <option>16:30</option>
+  <option>17:00</option>
+  <option>17:30</option>
+  <option>18:00</option>
+  <option>18:20</option>
+  <option>18:30</option>
+  <option>19:00</option>
+</select>
+
+<label for="date">Дата процедуры</label>
+<input id="date" type="text" placeholder="Например: 15 декабря">
+
+<label for="procedure">Процедура</label>
+<input id="procedure" type="text" placeholder="Название процедуры">
+
 <label for="message">Текст сообщения</label>
-<textarea id="message" placeholder="Выберите категорию — текст появится автоматически. Здесь его можно редактировать."></textarea>
-<div class="actions">
-  <button class="primary" id="whatsapp">💬 Открыть WhatsApp</button>
-  <button class="secondary" id="copy">📋 Скопировать текст</button>
+<textarea id="message"
+placeholder="Выберите категорию — текст появится автоматически."></textarea>
+
+<div class="buttons">
+  <button class="secondary" id="generate">Обновить текст</button>
+  <button class="secondary" id="clear">Очистить поля</button>
 </div>
-<p id="status" aria-live="polite"></p>
-<p class="hint">Перед отправкой проверьте номер, дату, время и название процедуры. Сообщение откроется в WhatsApp — отправка выполняется вами.</p>
+
+<button class="whatsapp" id="send">
+  ✉ Отправить через WhatsApp
+</button>
+
+<div class="status" id="status"></div>
+
 </section>
 
 <section class="panel">
-<h2>✨ Свои шаблоны</h2>
-<label for="savedTemplates">Сохранённые шаблоны</label>
-<select id="savedTemplates"><option value="">Выберите сохранённый шаблон</option></select>
-<div class="actions">
-  <button class="secondary" id="saveTemplate">Сохранить текущий текст</button>
-  <button class="secondary" id="deleteTemplate">Удалить выбранный шаблон</button>
-</div>
+
+<h2>Мои шаблоны ♡</h2>
+
+<label for="templateName">Название шаблона</label>
+<input id="templateName" placeholder="Например: Мой приветственный текст">
+
+<button class="primary full" id="save">
+  + Сохранить текущий текст
+</button>
+
+<div class="saved-list" id="savedList"></div>
+
 </section>
-<p class="footer">Quintessence · Для удобной работы с клиентами</p>
-</main>
+
+<footer class="small">
+  Quintessence © 2026 · Сделано с любовью ♡
+</footer>
+
+</div>
+
 <script>
-const TIMES=["09:30","10:00","11:30","13:00","14:30","16:00","17:30","18:20"];
-const $=id=>document.getElementById(id);
-const timeSelect=$("time");
-TIMES.forEach(t=>{const o=document.createElement("option");o.value=t;o.textContent=t;timeSelect.appendChild(o)});
-const invitations=[
-"Здравствуйте, я пишу вам из клиники. Если хотите записаться, можете мне написать 🩷",
-"Здравствуйте, я пишу вам из косметологии. Если хотите записаться, можете мне написать 🩷",
-"Здравствуйте, я пишу из клиники. Если приедете в город, можете мне написать 🩷",
-"Сәлеметсіз бе! Мен сізге косметологиядан жазып тұрмын. Егерде жазылғыңыз келсе, маған жазсаңыз болады 🩷",
-"Сәлеметсіз бе! Мен сізге косметологиядан жазып отырмын. Егерде Семейге келіп жатсаңыз, жаза берсеңіз болады 🩷"
-];
+const $ = id => document.getElementById(id);
 
-const info={
-tricho:{
-ru:`Сначала у вас будет диагностика волос и кожи головы. На компьютере вы увидите состояние кожи головы и волос, а также возможные особенности, на которые обратит внимание специалист. Специалист проконсультирует вас и расскажет о результатах диагностики.
+const templates = {
 
-Затем может быть предложена инъекционная процедура озонотерапии (озонированная смесь + физраствор).
+booking: `Здравствуйте, {name}! ♡
 
-Процедуру предлагают как вариант ухода при:
-• повышенной жирности кожи головы и волос;
-• перхоти;
-• выпадении волос;
-• необходимости дополнительной стимуляции роста волос.
+Будем рады видеть вас!
 
-Подходит ли процедура именно вам, специалист определит после консультации. Результаты индивидуальны.`,
-kz:`Алдымен шаш пен бас терісінің диагностикасы жүргізіледі. Компьютер арқылы бас терісі мен шаштың жағдайын көріп, маманнан кеңес аласыз.
+Ваша запись:
+Дата: {date}
+Время: {time}
+Процедура: {procedure}
 
-Содан кейін озонотерапияның инъекциялық процедурасы ұсынылуы мүмкін (озондалған қоспа + физиологиялық ерітінді).
+Если у вас возникнут вопросы, мы всегда на связи. До встречи! ♡`,
 
-Процедура бас терісі мен шаштың майлылығы, қайызғақ және шаштың түсуі сияқты мәселелер бойынша күтім нұсқасы ретінде ұсынылады.
+confirm: `Здравствуйте, {name}! ♡
 
-Процедураның сізге сәйкестігін маман кеңес беру кезінде анықтайды. Нәтиже әр адамда әртүрлі болуы мүмкін.`
-},
-lifting:{
-ru:`Подтяжка лица + подбородок
+Подтверждаем вашу запись.
 
-Процедура проводится на аппарате SAPPHIRE X (RF-лифтинг). Специалист предварительно оценивает состояние кожи и объясняет, какого эффекта можно ожидать именно в вашем случае.
+Дата: {date}
+Время: {time}
+Процедура: {procedure}
 
-Продолжительность процедуры — примерно 1 час–1 час 15 минут. Ощущения и результаты индивидуальны; возможный эффект и ограничения обсудите со специалистом до начала процедуры.`,
-kz:`Бет пен иекті көтеру
+Будем ждать вас! Спасибо за доверие ♡`,
 
-Процедура SAPPHIRE X аппаратында RF-лифтинг әдісімен жүргізіледі. Алдымен маман терінің жағдайын бағалап, сіздің жағдайыңызда қандай нәтиже күтуге болатынын түсіндіреді.
+reminder: `Здравствуйте, {name}! ♡
 
-Процедура ұзақтығы шамамен 1 сағаттан 1 сағат 15 минутқа дейін. Сезім мен нәтиже әр адамда әртүрлі. Процедура алдында ықтимал әсері мен шектеулерін маманмен талқылаңыз.`
-},
-hydrogen:{
-ru:`ВОДОРОДНАЯ ИНГАЛЯЦИЯ
+Напоминаем о вашей записи.
 
-Это процедура ингаляции водородной смеси. Доказательность заявляемых оздоровительных эффектов ограничена, поэтому её не следует считать лечением заболеваний или заменой назначенной терапии. Перед процедурой обсудите с медицинским специалистом показания, противопоказания и безопасность.`,
-kz:`СУТЕГІ ИНГАЛЯЦИЯСЫ
+Дата: {date}
+Время: {time}
+Процедура: {procedure}
 
-Бұл — сутегі қоспасын ингаляциялау процедурасы. Оның денсаулыққа қатысты мәлімделген әсерлерінің ғылыми дәлелдері шектеулі. Сондықтан оны ауруды емдеу немесе дәрігер тағайындаған емнің орнына қолдануға болмайды. Процедура алдында көрсетілімдері, қарсы көрсетілімдері және қауіпсіздігі туралы медицина маманымен кеңесіңіз.`
-},
-mens:{
-ru:`Комплекс «Мужское здоровье» (Men's Health)
+Пожалуйста, не забудьте о визите. До встречи! ♡`,
 
-Перед процедурой необходима консультация медицинского специалиста. Состав капельницы, возможные эффекты, противопоказания и риски зависят от состояния здоровья и используемых компонентов.
+reschedule: `Здравствуйте, {name}!
+
+Хотим согласовать перенос вашей записи.
+
+Дата: {date}
+Время: {time}
+Процедура: {procedure}
+
+Напишите нам, пожалуйста, удобно ли вам это время. ♡`,
+
+cancel: `Здравствуйте, {name}!
+
+Ваша запись на процедуру {procedure} отменена.
+
+Если захотите записаться на другое время, будем рады вам помочь. ♡`,
+
+thanks: `Здравствуйте, {name}! ♡
+
+Спасибо, что выбрали нас!
+
+Нам очень приятно, что вы доверяете нам свою красоту.
+
+Будем рады видеть вас снова!`,
+
+aftercare: `Здравствуйте, {name}! ♡
+
+Спасибо за ваш визит!
+
+Надеемся, процедура {procedure} вам понравилась.
+
+Пожалуйста, следуйте рекомендациям специалиста по уходу после процедуры.
+
+Если появятся вопросы, напишите нам. ♡`,
+
+custom: `Здравствуйте, {name}!
+
+`
+};
+
+function getData() {
+  return {
+    name: $("client").value.trim() || "дорогой клиент",
+    date: $("date").value.trim() || "уточняется",
+    time: $("time").value || "уточняется",
+    procedure: $("procedure").value.trim() || "уточняется"
+  };
+}
+
+function generateText() {
+  const category = $("category").value;
+  const data = getData();
+
+  let text = templates[category] || "";
+
+  Object.keys(data).forEach(key => {
+    text = text.replaceAll("{" + key + "}", data[key]);
+  });
+
+  if (category !== "custom") {
+    $("message").value = text;
+  }
+
+  $("status").textContent = "Текст готов ♡";
+}
+
+$("category").addEventListener("change", generateText);
+
+["client", "date", "time", "procedure"].forEach(id => {
+  $(id).addEventListener("change", () => {
+    if ($("category").value !== "custom") {
+      generateText();
+    }
+  });
+});
+
+$("generate").addEventListener("click", generateText);
+
+$("clear").addEventListener("click", () => {
+  $("phone").value = "";
+  $("client").value = "";
+  $("date").value = "";
+  $("procedure").value = "";
+  $("time").value = "";
+  $("category").value = "booking";
+  $("message").value = "";
+  $("status").textContent = "Поля очищены ♡";
+});
+
+$("send").addEventListener("click", () => {
+  const phone = $("phone").value.replace(/\D/g, "");
+  const message = $("message").value.trim();
+
+  if (phone.length < 10 || phone.length > 15) {
+    $("status").textContent = "Проверьте номер WhatsApp.";
+    return;
+  }
+
+  if (!message) {
+    $("status").textContent = "Сначала создайте сообщение.";
+    return;
+  }
+
+  const url = "https://wa.me/" + phone +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(url, "_blank");
+  $("status").textContent = "Открываем WhatsApp ♡";
+});
+
+// СОХРАНЕНИЕ ШАБЛОНОВ
+
+function getSaved() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("quintessenceTemplates") || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+function refreshSaved() {
+  const list = $("savedList");
+  list.innerHTML = "";
+
+  const items = getSaved();
+
+  if (!items.length) {
+    list.textContent = "Пока нет сохранённых шаблонов.";
+    return;
+  }
+
+  items.forEach((item, index) => {
+    const row = document.createElement("div");
+    row.className = "saved-item";
+
+    const title = document.createElement("span");
+    title.textContent = item.name;
+
+    const actions = document.createElement("div");
+
+    const load = document.createElement("button");
+    load.className = "secondary";
+    load.textContent = "Открыть";
+
+    load.addEventListener("click", () => {
+      $("message").value = item.text;
+      $("status").textContent = "Шаблон загружен ♡";
+    });
+
+    const remove = document.createElement("button");
+    remove.className = "danger";
+    remove.textContent = "Удалить";
+
+    remove.addEventListener("click", () => {
+      const updated = getSaved();
+      updated.splice(index, 1);
+      localStorage.setItem(
+        "quintessenceTemplates",
+        JSON.stringify(updated)
+      );
+      refreshSaved();
+      $("status").textContent = "Шаблон удалён.";
+    });
+
+    actions.append(load, remove);
+    row.append(title, actions);
+    list.appendChild(row);
+  });
+}
+
+$("save").addEventListener("click", () => {
+  const name = $("templateName").value.trim();
+  const text = $("message").value.trim();
+
+  if (!name || !text) {
+    $("status").textContent =
+      "Введите название и текст шаблона.";
+    return;
+  }
+
+  const items = getSaved();
+
+  items.push({ name, text });
+
+  localStorage.setItem(
+    "quintessenceTemplates",
+    JSON.stringify(items)
+  );
+
+  $("templateName").value = "";
+  refreshSaved();
+
+  $("status").textContent = "Шаблон сохранён ♡";
+});
+
+refreshSaved();
+generateText();
+
+</script>
+
+</body>
+</html>
+апельницы, возможные эффекты, противопоказания и риски зависят от состояния здоровья и используемых компонентов.
 
 Не является гарантированным способом повысить тестостерон, либидо или эрекцию и не заменяет обследование и лечение у врача.`,
 kz:`«Ерлер денсаулығы» кешені (Men's Health)
